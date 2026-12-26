@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o chess-arrows.zip
+      - run: |
+          unzip -o chess-arrows.zip
+          mkdir -p src/main/java
+          mv *.java src/main/java/
+          mv AndroidManifest.xml src/main/
+          sed -i '/sourceSets/d' build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,3 +23,4 @@ jobs:
         with:
           name: apk
           path: build/outputs/apk/debug/*.apk
+          
